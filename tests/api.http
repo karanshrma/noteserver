@@ -1,0 +1,42 @@
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YzAyYTdmN2ZmNWFkYmU0NTNjZjlhYSIsImlhdCI6MTc1NzQyNDI4MX0.GDI468jFh2aaEXNQCl7B9t5UV8ra2OIfvtZVzWDJOMw
+### SIGNUP
+POST http://localhost:3000/api/signup
+Content-Type: application/json
+
+{
+  "name": "Karan Sharma",
+  "email": "karanflutter123@gmail.com",
+  "password": "123456"
+}
+
+### LOGIN
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "email": "karanflutter123@gmail.com",
+  "password": "123456"
+}
+
+### TOKEN VALIDATION
+POST http://localhost:3000/api/tokenIsValid
+x-auth-token: {{token}}
+
+### GET USER (protected)
+GET http://localhost:3000/api/user
+x-auth-token: {{token}}
+
+#### LOGOUT
+#POST http://localhost:3000/api/logout
+#Content-Type: application/json
+#
+#{
+#  "refreshToken": "your-refresh-token-here"
+#}
+
+# curl -X POST http://localhost:3000/note/add
+#  -H "Content-Type: application/json"
+#  -H "x-auth-token: <YOUR_JWT_TOKEN>"
+#  -d '{"title":"My First Note","content":"This is a test note to check the add note API."}'
+

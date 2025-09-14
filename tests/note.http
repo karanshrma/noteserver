@@ -1,0 +1,216 @@
+### Variables (Update these with your actual values)
+@baseUrl = http://localhost:3000
+@authToken =  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YzE2MTcxODFhYzY5MTBjZTQ3YmNkMyIsImlhdCI6MTc1NzUwNDA0OX0.UwnOTuD1KKVj55up5iyZcj2z9TfHftMnzMlD57lqCLM
+
+### ==============================================
+### USER AUTHENTICATION (Get token first)
+### ==============================================
+
+### Register User (if needed)
+POST {{baseUrl}}/api/signup
+Content-Type: application/json
+
+{
+  "name": "Karan Kundra",
+  "email": "karankundra@gmail.com",
+  "password": "karan123"
+}
+
+### Login User (to get auth token)
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### ==============================================
+### NOTES API TESTS
+### ==============================================
+
+### 1. Add Note (Create)
+POST {{baseUrl}}/note/add
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "title": "My First Note",
+  "content": "This is the content of my first note. It contains some important information that I want to remember."
+}
+
+### 2. Add Another Note
+POST {{baseUrl}}/note/add
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "title": "Shopping List",
+  "content": "1. Milk\n2. Bread\n3. Eggs\n4. Butter\n5. Cheese"
+}
+
+### 3. Add Note with Missing Title (Should fail)
+POST {{baseUrl}}/note/add
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "content": "This note has no title"
+}
+
+### 4. Add Note with Missing Content (Should fail)
+POST {{baseUrl}}/note/add
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "title": "Note without content"
+}
+
+### 5. Add Note without Auth Token (Should fail)
+POST {{baseUrl}}/note/add
+Content-Type: application/json
+
+{
+  "title": "Unauthorized Note",
+  "content": "This should fail due to missing auth token"
+}
+
+### ==============================================
+
+### 6. Get All Notes
+GET {{baseUrl}}/note/get
+x-auth-token: {{authToken}}
+
+### 7. Get Notes without Auth Token (Should fail)
+GET {{baseUrl}}/note/get
+
+### ==============================================
+
+### 8. Update Note (Replace with actual note ID from previous responses)
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "68c140b4105c31afd18bc0aa",
+  "title": "Updated Note Title",
+  "content": "This is the updated content of the note."
+}
+
+### 9. Update Note - Title Only
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "68c140b4105c31afd18bc0aa",
+  "title": "Only Title Updated"
+}
+
+### 10. Update Note - Content Only
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "68c140b4105c31afd18bc0aa",
+  "content": "Only content updated, title remains the same."
+}
+
+### 11. Update Note without ID (Should fail)
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "title": "Missing ID",
+  "content": "This should fail"
+}
+
+### 12. Update Note without Title and Content (Should fail)
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "68c140b4105c31afd18bc0aa"
+}
+
+### 13. Update Non-existent Note (Should fail)
+PATCH {{baseUrl}}/note/update
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "60f7b1b9e4b0a1b9e4b0a1b9",
+  "title": "Non-existent Note",
+  "content": "This note ID doesn't exist"
+}
+
+### ==============================================
+
+### 14. Delete Note - Using POST method (Replace with actual note ID)
+POST {{baseUrl}}/note/delete
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "replace-with-actual-note-id"
+}
+
+### 15. Delete Note - Using DELETE method with URL parameter
+DELETE {{baseUrl}}/note/delete/replace-with-actual-note-id
+x-auth-token: {{authToken}}
+
+### 16. Delete Note without ID (Should fail)
+POST {{baseUrl}}/note/delete
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+}
+
+### 17. Delete Non-existent Note (Should fail)
+POST {{baseUrl}}/note/delete
+Content-Type: application/json
+x-auth-token: {{authToken}}
+
+{
+  "id": "60f7b1b9e4b0a1b9e4b0a1b9"
+}
+
+### 18. Delete Note without Auth Token (Should fail)
+POST {{baseUrl}}/note/delete
+Content-Type: application/json
+
+{
+  "id": "60f7b1b9e4b0a1b9e4b0a1b9"
+}
+
+### ==============================================
+### TESTING WORKFLOW
+### ==============================================
+
+### Step 1: Register/Login to get auth token
+### Step 2: Update @authToken variable above with the token from login response
+### Step 3: Create a few notes using "Add Note" requests
+### Step 4: Copy note IDs from responses and replace "replace-with-actual-note-id" 
+### Step 5: Test get, update, and delete operations
+### Step 6: Test all error scenarios
+
+### ==============================================
+### EXPECTED RESPONSES
+### ==============================================
+
+### Success Responses:
+# POST /note/add - 201 Created with note object
+# GET /note/get - 200 OK with array of notes
+# PATCH /note/update - 200 OK with updated note object  
+# POST|DELETE /note/delete - 200 OK with success message
+
+### Error Responses:
+# 400 Bad Request - Missing required fields
+# 401 Unauthorized - Missing or invalid auth token
+# 404 Not Found - Note doesn't exist or access denied
+# 500 Internal Server Error - Database/server errors
